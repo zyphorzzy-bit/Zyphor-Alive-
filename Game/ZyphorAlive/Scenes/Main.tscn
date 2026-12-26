@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerController.gd" id="1_player"]
 [ext_resource type="Script" path="res://Scripts/AI/ZombiePrototype.gd" id="2_zombie"]
 [ext_resource type="Script" path="res://Scripts/Player/SurvivalStats.gd" id="3_survival"]
 [ext_resource type="Script" path="res://Scripts/Player/Inventory.gd" id="4_inventory"]
+[ext_resource type="Script" path="res://Scripts/Player/InteractionScanner.gd" id="5_interaction"]
 [sub_resource type="BoxShape3D" id="Box_floor"]
 size = Vector3(40, 1, 40)
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
@@ -40,6 +41,8 @@ current = true
 script = ExtResource("3_survival")
 [node name="Inventory" type="Node" parent="Player"]
 script = ExtResource("4_inventory")
+[node name="InteractionScanner" type="Node" parent="Player"]
+script = ExtResource("5_interaction")
 [node name="Zombie" type="CharacterBody3D" parent="."]
 position = Vector3(0, 1, -5)
 script = ExtResource("2_zombie")
