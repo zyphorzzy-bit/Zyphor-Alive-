@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerController.gd" id="1_player"]
 [ext_resource type="Script" path="res://Scripts/AI/ZombiePrototype.gd" id="2_zombie"]
 [ext_resource type="Script" path="res://Scripts/Player/SurvivalStats.gd" id="3_survival"]
 [ext_resource type="Script" path="res://Scripts/Player/Inventory.gd" id="4_inventory"]
 [ext_resource type="Script" path="res://Scripts/Player/InteractionScanner.gd" id="5_interaction"]
+[ext_resource type="PackedScene" path="res://Scenes/LootPickup.tscn" id="6_pickup"]
 [sub_resource type="BoxShape3D" id="Box_floor"]
 size = Vector3(40, 1, 40)
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
@@ -50,3 +51,9 @@ script = ExtResource("2_zombie")
 shape = SubResource("Capsule_body")
 [node name="Visual" type="MeshInstance3D" parent="Zombie"]
 mesh = SubResource("Capsule_visual")
+
+[node name="TestPickup" parent="." instance=ExtResource("6_pickup")]
+position = Vector3(2, 0.5, 1)
+item_id = "bandage"
+amount = 2
+display_name = "Bandagem"
