@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "world_id": "zyphor_alive_main",
+  "status": "design_registry",
+  "cities": [
+    {"id":"factory","name":"Factory","region_type":"industrial"},
+    {"id":"peak","name":"Peak","region_type":"mountain"},
+    {"id":"moscou","name":"Moscou","region_type":"urban_cold"},
+    {"id":"tokyo","name":"Tokyo","region_type":"dense_urban"},
+    {"id":"zyphor_city","name":"Zyphor City","region_type":"capital"},
+    {"id":"nova_esperanca","name":"Nova Esperança","region_type":"settlement"},
+    {"id":"porto_vivo","name":"Porto Vivo","region_type":"port"},
+    {"id":"capital","name":"Capital","region_type":"administrative"},
+    {"id":"vila_verde","name":"Vila Verde","region_type":"forest"},
+    {"id":"riacho_claro","name":"Riacho Claro","region_type":"river"},
+    {"id":"pedra_alta","name":"Pedra Alta","region_type":"rocky"},
+    {"id":"serrinha","name":"Serrinha","region_type":"rural"},
+    {"id":"vila_nova","name":"Vila Nova","region_type":"settlement"},
+    {"id":"base_norte","name":"Base Norte","region_type":"military"},
+    {"id":"refugio","name":"Refúgio","region_type":"mountain_settlement"},
+    {"id":"cidade_fantasma","name":"Cidade Fantasma","region_type":"abandoned"},
+    {"id":"posto_7","name":"Posto 7","region_type":"roadside"},
+    {"id":"fronteira","name":"Fronteira","region_type":"border"},
+    {"id":"praia_branca","name":"Praia Branca","region_type":"coastal"},
+    {"id":"ilha_do_forte","name":"Ilha do Forte","region_type":"island"},
+    {"id":"vale_escuro","name":"Vale Escuro","region_type":"dark_valley"},
+    {"id":"estrada_longa","name":"Estrada Longa","region_type":"highway"}
+  ]
+}
