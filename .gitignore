@@ -1,0 +1,13 @@
+.godot/
+.import/
+.export/
+.export_template.cfg
+*.translation
+mono/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
