@@ -12,7 +12,7 @@ var footstep_clock := 0.0
 var melee_clock := 1.0
 
 func _ready() -> void:
-    for pair in [["move_left", KEY_A], ["move_right", KEY_D], ["move_forward", KEY_W], ["move_back", KEY_S], ["sprint", KEY_SHIFT], ["melee", KEY_F]]:
+    for pair in [["move_left", KEY_A], ["move_right", KEY_D], ["move_forward", KEY_W], ["move_back", KEY_S], ["sprint", KEY_SHIFT], ["melee", KEY_F], ["interact", KEY_E]]:
         _add_key_action(pair[0], pair[1])
     camera_pivot.rotation.x = camera_pitch
     if not OS.has_feature("mobile"):
@@ -62,6 +62,8 @@ func _physics_process(delta: float) -> void:
         velocity.y = 0.0
     if Input.is_action_just_pressed("melee"):
         _melee()
+    if Input.is_action_just_pressed("interact") and has_node("InteractionScanner"):
+        get_node("InteractionScanner").interact()
     move_and_slide()
 
 func _emit_footsteps(delta: float, sprinting: bool) -> void:
