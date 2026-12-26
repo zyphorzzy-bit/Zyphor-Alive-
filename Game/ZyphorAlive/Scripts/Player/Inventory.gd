@@ -1,14 +1,10 @@
 extends Node
 class_name PlayerInventory
-
 signal inventory_changed(items: Dictionary, used_slots: int, max_slots: int)
 signal item_added(item_id: String, amount: int)
 signal item_removed(item_id: String, amount: int)
-
-@export_range(1, 200) var max_slots: int = 24
-## Cada unidade ocupa um espaço nesta primeira versão; pilhas têm limite por item.
-@export var default_stack_limit: int = 10
-
+@export_range(1, 200) var max_slots := 24
+@export var default_stack_limit := 10
 var items: Dictionary = {}
 var item_stack_limits: Dictionary = {}
 
@@ -16,44 +12,42 @@ func _ready() -> void:
     _publish()
 
 func register_item(item_id: String, stack_limit: int) -> void:
-    var clean_id := item_id.strip_edges().to_lower()
-    if clean_id.is_empty():
-        return
-    item_stack_limits[clean_id] = maxi(1, stack_limit)
+    var key := item_id.strip_edges().to_lower()
+    if not key.is_empty():
+        item_stack_limits[key] = maxi(1, stack_limit)
 
 func add_item(item_id: String, amount: int = 1) -> int:
-    var clean_id := item_id.strip_edges().to_lower()
-    if clean_id.is_empty() or amount <= 0:
+    var key := item_id.strip_edges().to_lower()
+    if key.is_empty() or amount <= 0:
         return amount
+    var limit: int = int(item_stack_limits.get(key, default_stack_limit))
     var remaining := amount
-    var limit: int = int(item_stack_limits.get(clean_id, default_stack_limit))
-    var current: int = int(items.get(clean_id, 0))
-    var capacity := max_slots - _used_slots()
-    var can_add := mini(remaining, capacity)
-    if can_add <= 0:
-        return remaining
-    var accepted := mini(can_add, limit - (current % limit))
-    if accepted > 0:
-        items[clean_id] = current + accepted
+    var current: int = int(items.get(key, 0))
+    var remainder := current % limit
+    if remainder > 0:
+        var accepted := mini(remaining, limit - remainder)
+        items[key] = current + accepted
         remaining -= accepted
     while remaining > 0 and _used_slots() < max_slots:
-        var stack_amount := mini(remaining, limit)
-        items[clean_id] = int(items.get(clean_id, 0)) + stack_amount
-        remaining -= stack_amount
-    item_added.emit(clean_id, amount - remaining)
-    _publish()
+        var stack := mini(remaining, limit)
+        items[key] = int(items.get(key, 0)) + stack
+        remaining -= stack
+    var added := amount - remaining
+    if added > 0:
+        item_added.emit(key, added)
+        _publish()
     return remaining
 
 func remove_item(item_id: String, amount: int = 1) -> bool:
-    var clean_id := item_id.strip_edges().to_lower()
-    if amount <= 0 or int(items.get(clean_id, 0)) < amount:
+    var key := item_id.strip_edges().to_lower()
+    if amount <= 0 or int(items.get(key, 0)) < amount:
         return false
-    var left: int = int(items[clean_id]) - amount
+    var left: int = int(items[key]) - amount
     if left == 0:
-        items.erase(clean_id)
+        items.erase(key)
     else:
-        items[clean_id] = left
-    item_removed.emit(clean_id, amount)
+        items[key] = left
+    item_removed.emit(key, amount)
     _publish()
     return true
 
@@ -65,9 +59,9 @@ func get_amount(item_id: String) -> int:
 
 func _used_slots() -> int:
     var total := 0
-    for item_id in items:
-        var limit: int = int(item_stack_limits.get(item_id, default_stack_limit))
-        total += int(ceil(float(items[item_id]) / float(limit)))
+    for key in items:
+        var limit: int = int(item_stack_limits.get(key, default_stack_limit))
+        total += int(ceil(float(items[key]) / float(limit)))
     return total
 
 func _publish() -> void:
