@@ -88,7 +88,7 @@ func _update_inventory(items: Dictionary, used_slots: int, max_slots: int) -> vo
     lines.append("MOCHILA  %d/%d" % [used_slots, max_slots])
     for item_id in items.keys():
         lines.append("%s  x%d" % [str(item_id).replace("_", " ").capitalize(), int(items[item_id])])
-    inventory_label.text = "\\n".join(lines)
+    inventory_label.text = "\n".join(lines)
 
 func _on_player_depleted(stat_name: String) -> void:
     if status_label != null:
