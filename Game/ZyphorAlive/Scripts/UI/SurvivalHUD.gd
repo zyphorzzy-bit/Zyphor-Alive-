@@ -9,6 +9,7 @@ var health_bar: ProgressBar
 var hunger_bar: ProgressBar
 var thirst_bar: ProgressBar
 var status_label: Label
+var inventory_label: Label
 
 func _ready() -> void:
     player = get_tree().current_scene.get_node_or_null("Player")
@@ -20,6 +21,10 @@ func _ready() -> void:
         stats.stats_changed.connect(_update_stats)
         _update_stats(stats.health, stats.hunger, stats.thirst)
         stats.player_depleted.connect(_on_player_depleted)
+    var inventory := player.get_node_or_null("Inventory") as PlayerInventory
+    if inventory != null:
+        inventory.inventory_changed.connect(_update_inventory)
+        _update_inventory(inventory.items, inventory._used_slots(), inventory.max_slots)
     if show_mobile_controls and OS.has_feature("mobile"):
         _build_mobile_controls()
 
@@ -48,6 +53,11 @@ func _build_status_hud() -> void:
     status_label.add_theme_font_size_override("font_size", 12)
     column.add_child(status_label)
 
+    inventory_label = Label.new()
+    inventory_label.text = "MOCHILA  0/24"
+    inventory_label.add_theme_font_size_override("font_size", 12)
+    column.add_child(inventory_label)
+
 func _add_stat_row(parent: VBoxContainer, caption: String) -> ProgressBar:
     var label := Label.new()
     label.text = caption
@@ -70,6 +80,15 @@ func _update_stats(health: float, hunger: float, thirst: float) -> void:
     if thirst_bar != null:
         thirst_bar.max_value = stats.max_thirst
         thirst_bar.value = thirst
+
+func _update_inventory(items: Dictionary, used_slots: int, max_slots: int) -> void:
+    if inventory_label == null:
+        return
+    var lines := PackedStringArray()
+    lines.append("MOCHILA  %d/%d" % [used_slots, max_slots])
+    for item_id in items.keys():
+        lines.append("%s  x%d" % [str(item_id).replace("_", " ").capitalize(), int(items[item_id])])
+    inventory_label.text = "\\n".join(lines)
 
 func _on_player_depleted(stat_name: String) -> void:
     if status_label != null:
