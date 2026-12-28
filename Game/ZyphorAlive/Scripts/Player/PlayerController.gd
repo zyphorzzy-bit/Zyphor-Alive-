@@ -28,13 +28,18 @@ func _add_key_action(action_name: String, key: Key) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-        camera_pivot.rotation.y -= event.relative.x * mouse_sensitivity
-        camera_pitch = clampf(camera_pitch - event.relative.y * mouse_sensitivity, -0.9, 0.45)
-        camera_pivot.rotation.x = camera_pitch
+        _rotate_camera(event.relative)
+    elif event is InputEventScreenDrag:
+        _rotate_camera(event.relative)
     elif event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _rotate_camera(relative_motion: Vector2) -> void:
+    camera_pivot.rotation.y -= relative_motion.x * mouse_sensitivity
+    camera_pitch = clampf(camera_pitch - relative_motion.y * mouse_sensitivity, -0.9, 0.45)
+    camera_pivot.rotation.x = camera_pitch
 
 func _physics_process(delta: float) -> void:
     melee_clock += delta
