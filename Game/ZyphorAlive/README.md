@@ -12,7 +12,7 @@ Abra `project.godot` com Godot 4.
 - Itens físicos: `WorldPickup.gd`; pontos de loot: `LootSpawnPoint.gd`. O loot só aparece em pontos definidos no cenário quando ativado.
 - `NoiseSystem` centraliza ruídos; passos e ações podem atrair zumbis.
 - IA inicial: detecta jogador por distância e linha de visão, investiga ruídos, persegue e ataca.
-- Os sistemas são preparados para receber modelos, rigs e animações externos.
+- Os sistemas usam recursos provisórios e estão preparados para receber modelos, rigs e animações próprios ou de bibliotecas com licença compatível.
 
 ## Limitações atuais
-É uma fundação de protótipo, não uma versão pronta para lançamento. Ainda faltam inventário visual, controles de câmera touch, suporte completo a controle, navegação em cenários complexos, mais itens e interações, persistência, multiplayer autoritativo, conteúdo 3D e testes no editor Godot. Os modelos e animações finais serão fornecidos pelo colaborador responsável pela arte.
+É uma fundação de protótipo, não uma versão pronta para lançamento. Ainda faltam inventário visual, controles de câmera touch, suporte completo a controle, navegação em cenários complexos, mais itens e interações, persistência, multiplayer autoritativo, conteúdo 3D definitivo e testes no editor Godot. Os modelos e animações finais serão fornecidos pelo colaborador responsável pela arte.
